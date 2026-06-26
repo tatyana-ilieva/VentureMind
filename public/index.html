@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VentureMind</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Multi-Agent Structured Analysis System</p>
+          <h1>VentureMind</h1>
+        </div>
+        <div class="system-state" id="systemState">IDLE</div>
+      </header>
+
+      <section class="input-panel">
+        <div class="panel-header">
+          <span>Startup Description</span>
+          <span id="modeLabel">Awaiting input</span>
+        </div>
+        <textarea id="startupInput" spellcheck="true" placeholder="Paste startup description, pitch deck text, founder summary, or diligence notes..."></textarea>
+        <div class="actions">
+          <button id="runButton" type="button">
+            <span>Run Analysis</span>
+            <span aria-hidden="true">-&gt;</span>
+          </button>
+          <button id="sampleButton" class="ghost" type="button">Load Sample</button>
+          <p id="errorText" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="phase active" id="phase1">
+        <div class="phase-title">
+          <div>
+            <p>Phase 01</p>
+            <h2>Domain-Isolated Analysis</h2>
+          </div>
+          <span class="phase-status" data-phase-status="1">STANDBY</span>
+        </div>
+        <div class="agent-grid" id="agentGrid"></div>
+      </section>
+
+      <section class="phase" id="phase2">
+        <div class="phase-title">
+          <div>
+            <p>Phase 02</p>
+            <h2>Adversarial Cross-Review</h2>
+          </div>
+          <span class="phase-status" data-phase-status="2">LOCKED</span>
+        </div>
+        <div class="transcript" id="debateTranscript">
+          <div class="empty-state">Cross-review messages will appear sequentially after Phase 01 completes.</div>
+        </div>
+      </section>
+
+      <section class="phase" id="phase3">
+        <div class="phase-title">
+          <div>
+            <p>Phase 03</p>
+            <h2>Investment Memo</h2>
+          </div>
+          <span class="phase-status" data-phase-status="3">LOCKED</span>
+        </div>
+        <article class="memo" id="memoOutput">
+          <div class="empty-state">The synthesis agent reads the full debate transcript, not the raw startup description.</div>
+        </article>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
